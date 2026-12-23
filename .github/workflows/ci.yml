@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v6
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: server
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+
+  ui:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client/ui
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: client/ui/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+
+  client:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+          cache: false # there are no dependencies
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: server
+      - name: Test against a real server
+        run: |
+          cargo build --locked --manifest-path ../server/Cargo.toml
+          ../server/target/debug/jmppd --registration open --data-dir "$RUNNER_TEMP/jmpp" &
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:5280/healthz
+          JMPP_TEST_SERVER=http://127.0.0.1:5280 go test -race ./...
+
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker build --target jmppd .
+      - run: docker build --target jmpp-web .

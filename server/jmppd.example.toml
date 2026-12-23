@@ -1,0 +1,43 @@
+# Configuration of jmppd. Everything is optional; the values below are the defaults,
+# apart from the domain. Flags and JMPP_* environment variables take precedence.
+
+# The part after @ in addresses. It is stored with the data and cannot be changed later.
+domain = "chat.example"
+
+listen = "127.0.0.1:5280"
+
+# Where clients and other servers reach this server. Defaults to https://<domain>.
+# It may be on another host, but https://<domain>/.well-known/jmpp has to answer.
+# public_url = "https://jmpp.chat.example"
+
+# The database and the uploaded files.
+data_dir = "data"
+
+# "open" lets anybody create an account; with "closed" use `jmppd adduser`.
+registration = "closed"
+
+# Reverse proxies whose X-Forwarded-For header is believed: addresses or networks,
+# like ["127.0.0.1", "172.16.0.0/12"].
+trusted_proxies = []
+
+[limits]
+stanza_bytes = 65536
+file_bytes = 52428800
+quota_bytes = 1073741824        # files of one account
+room_members = 1000
+stanzas_per_second = 10.0       # per session; bursts may be ten times as large
+logins_per_minute = 10.0        # per client address
+federated_per_second = 100.0    # per remote server; bursts may be ten times as large
+session_days = 60               # idle sessions are closed after this
+presence_grace_seconds = 20     # before a disconnected contact goes offline
+
+[federation]
+enabled = true
+allow = []                      # when not empty, only these domains
+deny = []
+give_up_hours = 72              # before the sender is told that a message is undeliverable
+
+# Fixed addresses for given domains. They skip discovery over HTTPS and the check that
+# the address is public, which is handy for tests and private networks.
+[federation.peers]
+# "other.example" = "http://10.0.0.7:5280"

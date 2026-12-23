@@ -1,0 +1,159 @@
+##	Общая структура станзы:
+
+{  # JEP-000000
+	"id": "St#01",  # * stanza ID: a mark of 2-4 letters (which generated on startup) + sharp when integer
+	"type": "message",  # * stanza type: service, bin, error, iq, presence, message, notification
+	"struct": "jmpp:node",  # * то, что в xmpp зовётся xmlns
+	"target": "user@domain.tld",  # adress of the target
+	"data": {  # *
+#		"type": "normal",  # * тип данных
+#		"this": "",  # * сами данные
+	}
+}
+
+##	Структура "договоров" об обмене бинарными данными (JEP-020000):
+
+{  # JEP-020301
+	"id": "St#02",
+	"type": "bin",
+	"struct": "jmpp:bin:request#request",
+	"target": "domain.tld",
+	"data": {
+		"type": "avatar",  # * тип запрашиваемых данных
+		"this": "user@domain.tld",  # * зависит от типа данных:
+#		file				- путь к файлу
+#		avatar				- JID (или как бы это назвать)
+#		greet				- JID
+#		greet:video			- JID
+#		greet:voice			- JID
+#		greet:splash		- JID
+#		greet:music			- JID
+#		greet:picture		- JID
+	}
+}
+
+{  # JEP-020302
+	"id": "St#02",
+	"type": "bin",
+	"struct": "jmpp:bin:request#answer",
+	"target": "user@domain.tld",
+	"data": {
+		"type": "accept",  # *
+		"size": 1024,  # *
+		"hash": "",  # наверное опционально
+		"host": "host.domain.tld",  # *
+		"port": 9000,  # *
+		"token": 1234567890123456,  # * 16ти-символьный токен
+	}
+}
+
+##	Варианты стандарта структуры ошибок (JEP-030000):
+
+{  # Допустим на сервер поступает такой запрос
+	"id": "St#02",
+	"type": "bin",
+	"struct": "jmpp:bin:request#request",
+	"target": "domain.tld",
+	"data": {...}
+}
+
+{  # №1 #! Принято за стандарт
+	"id": "St#02",
+	"type": "error",
+	"struct": "jmpp:error:light",  # можно прописать всевозможные расширеные структуры для репорта ошибок
+	"target": "user@domain.tld",
+	"data": {
+		"code": 404,
+		"text": "Resource not found",
+	}
+}
+
+{  # Вариант репорта ошибок №2
+	"id": "St#02",
+	"type": "bin",
+	"struct": "jmpp:error",
+	"target": "user@domain.tld",
+	"data": {
+		"type": 404,
+		"this": "Resource not found",
+	}
+}
+
+{  # Вариант репорта ошибок №3
+	"id": "St#02",
+	"type": "bin",
+	"struct": "jmpp:bin:request#answer",
+	"target": "user@domain.tld",
+	"data": {
+		"type": "error",
+		"code": 404,
+		"this": "Resource not found",
+	}
+}
+
+## Структура сообщений:
+
+{  # JEP-040000
+	"id": "St#03",
+	"type": "message",
+	"stuct": "jmpp:message",
+	"target": "user@domain.tld",
+	"data": {
+		"type": "chat",  # * chat, groupchat, normal
+		"mime": "text/plain",  # avalable text/html (default) or something like that
+		"this": "Hello from the hell!", # * текст сообщения
+   }
+}
+
+##	Идентификаторы стандартов структур данных:
+
+JEP-000000  # Regular JMPP stanza structure
+	jmpp:node
+JEP-010000  # Service pakages
+	jmpp:service
+JEP-020000  # Agreement for the exchange of binary data
+	jmpp:bin
+
+	JEP-020100  # User-Server connection
+		jmpp:bin:conn-u2s
+
+	JEP-020200  # User-User connection
+		jmpp:bin:conn-p2p
+
+	JEP-020300  # Request for the binary data
+		jmpp:bin:request
+
+		JEP-020301
+			jmpp:bin:request#request
+
+		JEP-020302
+			jmpp:bin:request#answer
+
+	JEP-020400  # Send a binary data
+		jmpp:bin:send
+
+		JEP-020401
+			jmpp:bin:send#request
+
+		JEP-020402
+			jmpp:bin:send#answer
+
+	JEP-020500  # Voice or video call
+		jmpp:bin:call
+
+		JEP-020501
+			jmpp:bin:call#request
+
+		JEP-020502
+			jmpp:bin:call#answer
+
+JEP-030000  # Error report
+	jmpp:error
+JEP-040000  # Message
+	jmpp:message
+JEP-050000  # Presence
+	jmpp:presence
+JEP-060000  # IQ
+	jmpp:iq
+JEP-070000  # Notifications from the server
+	jmpp:notify

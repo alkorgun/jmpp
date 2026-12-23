@@ -1,0 +1,20 @@
+name: Bug
+description: Something does not work as the specification says
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happens, and what should happen instead
+      description: Stanzas and log lines help. Remove tokens and passwords first.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How to reproduce
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Version or commit
+    validations:
+      required: true

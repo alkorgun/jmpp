@@ -1,0 +1,11 @@
+{$JMPP_DOMAIN} {
+	encode
+
+	@protocol path /.well-known/jmpp /jmpp/*
+	handle @protocol {
+		reverse_proxy jmppd:5280
+	}
+	handle {
+		reverse_proxy web:8080
+	}
+}

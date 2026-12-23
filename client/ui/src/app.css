@@ -1,0 +1,213 @@
+/* Night desk, one lamp on. Amber is reserved for what is alive: presence, unread, the main action. */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#e9edf0, #10151b);
+  --panel: light-dark(#ffffff, #171e26);
+  --raised: light-dark(#f3f6f8, #202a34);
+  --ink: light-dark(#17212b, #dde5ec);
+  --muted: light-dark(#566573, #8b9bab);
+  --line: light-dark(#d5dde3, #293441);
+  --lamp: #f2a61d;
+  --lamp-ink: #1d1402;
+  --lamp-wash: light-dark(#fff3dc, #2d2617);
+  --link: light-dark(#0a6384, #71c4e0);
+  --danger: light-dark(#b02a1f, #ff9085);
+  --shadow: light-dark(rgb(23 33 43 / 0.16), rgb(0 0 0 / 0.5));
+
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --radius: 8px;
+
+  font:
+    15px/1.45 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Noto Sans",
+    sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  accent-color: var(--lamp);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+a {
+  color: var(--link);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 0.45rem 0.85rem;
+}
+
+button:hover:not(:disabled) {
+  background: var(--raised);
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+button.primary {
+  background: var(--lamp);
+  border-color: transparent;
+  color: var(--lamp-ink);
+  font-weight: 600;
+}
+
+button.primary:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--lamp), white 18%);
+}
+
+button.danger {
+  color: var(--danger);
+}
+
+button.plain {
+  border-color: transparent;
+  background: none;
+}
+
+button.plain:hover:not(:disabled) {
+  background: var(--raised);
+}
+
+button.icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  color: var(--muted);
+}
+
+button.icon:hover:not(:disabled) {
+  background: var(--raised);
+  color: var(--ink);
+}
+
+input:not([type="checkbox"], [type="file"]),
+textarea,
+select {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
+}
+
+label.field {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.87rem;
+  color: var(--muted);
+}
+
+label.field > :is(input, textarea, select) {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stack {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.address {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

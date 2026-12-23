@@ -1,0 +1,17 @@
+name: Change to the protocol
+description: A new structure, or a change to an existing one
+labels: [protocol]
+body:
+  - type: textarea
+    attributes:
+      label: Which problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Stanzas
+      description: How it looks on the wire. How do clients and servers that do not know it get along?
+      render: json
+  - type: textarea
+    attributes:
+      label: How do XMPP and others do it?
