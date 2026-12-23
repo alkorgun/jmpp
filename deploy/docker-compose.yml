@@ -1,0 +1,34 @@
+# A server for the open internet. See README.md in this directory.
+services:
+  jmppd:
+    build: { context: .., target: jmppd }
+    restart: unless-stopped
+    environment:
+      JMPP_DOMAIN: ${JMPP_DOMAIN:?set it in .env}
+      JMPP_REGISTRATION: ${JMPP_REGISTRATION:-closed}
+      # Only Caddy and jmpp-web can reach this container.
+      JMPP_TRUSTED_PROXIES: 10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
+    volumes: ["data:/data"]
+
+  web:
+    build: { context: .., target: jmpp-web }
+    restart: unless-stopped
+    environment:
+      JMPP_WEB_SERVER: http://jmppd:5280
+      JMPP_WEB_TRUST_PROXY: "true"
+    depends_on: [jmppd]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    environment:
+      JMPP_DOMAIN: ${JMPP_DOMAIN:?set it in .env}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    depends_on: [jmppd, web]
+
+volumes:
+  data:
+  certificates:

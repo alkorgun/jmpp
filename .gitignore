@@ -1,0 +1,17 @@
+# Build output
+/server/target/
+/client/bin/
+/client/ui/dist/*
+!/client/ui/dist/.gitkeep
+node_modules/
+
+# Local state
+/data/
+/deploy/data/
+/deploy/.env
+*.sqlite3
+*.sqlite3-*
+
+.DS_Store
+.idea/
+.vscode/

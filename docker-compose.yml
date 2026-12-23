@@ -1,0 +1,22 @@
+# Try JMPP on your own machine: `docker compose up --build`, then http://localhost:8080.
+# For a real server see deploy/.
+services:
+  jmppd:
+    build: { context: ., target: jmppd }
+    environment:
+      JMPP_DOMAIN: localhost
+      JMPP_PUBLIC_URL: http://localhost:5280
+      JMPP_REGISTRATION: open
+    ports: ["127.0.0.1:5280:5280"]
+    volumes: ["data:/data"]
+
+  web:
+    build: { context: ., target: jmpp-web }
+    environment:
+      JMPP_WEB_SERVER: http://jmppd:5280
+      JMPP_WEB_INSECURE: "true"
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [jmppd]
+
+volumes:
+  data:

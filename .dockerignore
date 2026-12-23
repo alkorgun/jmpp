@@ -1,0 +1,8 @@
+**
+!server/Cargo.toml
+!server/Cargo.lock
+!server/src
+!client
+client/bin
+client/ui/dist
+client/ui/node_modules

@@ -1,0 +1,14 @@
+version: "2"
+linters:
+  enable: [bodyclose, errorlint, gocritic, misspell, noctx, revive, unconvert]
+  settings:
+    errcheck:
+      exclude-functions:
+        - (io.Closer).Close
+        - (io.ReadCloser).Close
+        - fmt.Fprint
+        - fmt.Fprintf
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [bodyclose, errcheck, noctx]
